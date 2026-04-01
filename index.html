@@ -1,0 +1,2627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Insite Motors: Automotive Content And Services</title>
+
+  <!-- SEO -->
+  <meta name="description" content="Insite Motors is an automotive brand rooted in content creation, with a long-term vision of building something much bigger. We're at the beginning of that road, and we're moving with purpose." />
+  <meta name="keywords" content="Insite Garage, car maintenance tracker, vehicle maintenance app, free car tracker, NHTSA recall alerts, oil change reminder, service history, auto maintenance log, car care app" />
+  <meta name="author" content="Insite Motors" />
+  <link rel="canonical" href="https://insitemotors.com/" />
+
+
+  <!-- Open Graph (social sharing) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Insite Motors" />
+  <meta property="og:title" content="Insite Motors" />
+  <meta property="og:description" content="Insite Motors is an automotive brand rooted in content creation, with a long-term vision of building something much bigger. We're at the beginning of that road, and we're moving with purpose." />
+  <meta property="og:url" content="https://insitemotors.com/" />
+  <meta property="og:image" content="https://insitemotors.com/brand_assets/logo.png" />
+  <meta property="og:image:width" content="500" />
+  <meta property="og:image:height" content="500" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Insite Motors" />
+  <meta name="twitter:description" content="Insite Motors is an automotive brand rooted in content creation, with a long-term vision of building something much bigger. We're at the beginning of that road, and we're moving with purpose." />
+  <meta name="twitter:image" content="https://insitemotors.com/brand_assets/logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,700&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── RESET & TOKENS ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --obsidian:   #0a0a0a;
+      --carbon:     #111111;
+      --carbon-mid: #1a1a1a;
+      --carbon-hi:  #242424;
+      --red:        #e8000a;
+      --deep-red:   #8b0000;
+      --bone:       #f0ebe2;
+      --bone-dim:   #7a746c;
+      --white:      #ffffff;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--obsidian);
+      color: var(--bone);
+      font-family: 'Barlow', sans-serif;
+      font-weight: 400;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 3px; }
+    ::-webkit-scrollbar-track { background: var(--obsidian); }
+    ::-webkit-scrollbar-thumb { background: var(--red); }
+
+    /* ── SPLASH SCREEN ── */
+    #splash {
+      position: fixed; inset: 0; z-index: 99999;
+      background: #000;
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 1s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+    #splash.slide-up { transform: translateY(-100%); pointer-events: none; }
+    #splash img {
+      width: 160px;
+      opacity: 0;
+      animation: splashLogoIn 0.8s ease 0.2s forwards;
+    }
+    @keyframes splashLogoIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── GRAIN OVERLAY ── */
+    body::after {
+      content: '';
+      position: fixed; inset: 0; z-index: 9999; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.025;
+    }
+
+    /* ═══════════════════════════════════════
+       NAV
+    ═══════════════════════════════════════ */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: grid; grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 0 48px;
+      height: 72px;
+      background: rgba(10,10,10,0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(232,0,10,0.12);
+      transition: height 0.35s ease, background 0.35s ease;
+    }
+    nav.scrolled {
+      height: 52px;
+      background: rgba(10,10,10,0.98);
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .nav-logo img {
+      height: 36px; width: auto;
+    }
+    .nav-wordmark {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--bone);
+    }
+    .nav-wordmark span { color: var(--red); }
+    .nav-links {
+      display: flex; gap: 40px;
+      justify-content: center;
+    }
+    .nav-links a {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--bone-dim);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a.active { color: var(--white); }
+    .nav-links a.active::after {
+      content: '';
+      position: absolute; bottom: -4px; left: 0; right: 0;
+      height: 1px; background: var(--red);
+    }
+    .nav-links a { position: relative; }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 20px;
+    }
+    .nav-cta {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--white);
+      background: var(--red);
+      padding: 9px 22px;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--deep-red); }
+
+    /* ═══════════════════════════════════════
+       HERO
+    ═══════════════════════════════════════ */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 0 48px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-grid-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background-image:
+        linear-gradient(rgba(232,0,10,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(232,0,10,0.04) 1px, transparent 1px);
+      background-size: 80px 80px;
+    }
+    .hero-glow {
+      position: absolute; bottom: -120px; left: -120px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(232,0,10,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 900px; will-change: transform, opacity; }
+    .hero-bg-img {
+      position: absolute; inset: 0; z-index: 0;
+      overflow: hidden;
+    }
+    /* Base image — faded via brightness */
+    .hero-bg-img img {
+      position: absolute; inset: 0;
+      width: 100%; height: 130%;
+      top: -15%;
+      object-fit: cover;
+      object-position: center 40%;
+      display: block;
+      filter: brightness(0.22);
+      opacity: 0;
+      animation: heroFadeIn 2s ease 0.3s forwards;
+      will-change: transform;
+    }
+    @keyframes heroFadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    .hero-eyebrow {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 20px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block; width: 32px; height: 1px;
+      background: var(--red);
+    }
+    .hero-headline {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(4rem, 9vw, 9rem);
+      font-weight: 900;
+      line-height: 0.88;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 32px;
+    }
+    .hero-headline .accent { color: var(--red); }
+    .hero-headline .outline {
+      -webkit-text-stroke: 1px rgba(240,235,226,0.25);
+      color: transparent;
+    }
+    .hero-sub {
+      font-size: 1rem;
+      font-weight: 500;
+      line-height: 1.7;
+      color: var(--white);
+      max-width: 480px;
+      margin-bottom: 48px;
+    }
+    .hero-actions { display: flex; align-items: center; gap: 24px; }
+    .btn-primary {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--white);
+      background: var(--red);
+      padding: 14px 36px;
+      display: inline-flex; align-items: center; gap: 10px;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--deep-red); transform: translateY(-2px); }
+    .btn-ghost {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--bone-dim);
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: color 0.2s;
+    }
+    .btn-ghost:hover { color: var(--white); }
+    .btn-arrow { font-size: 1rem; }
+    .hero-scroll {
+      position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+      z-index: 1;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .hero-scroll span {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.65rem; letter-spacing: 0.25em;
+      text-transform: uppercase; color: var(--bone-dim);
+    }
+    .scroll-line {
+      width: 1px; height: 48px;
+      background: linear-gradient(to bottom, var(--red), transparent);
+      animation: scrollPulse 1.8s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.3; transform: scaleY(1); }
+      50%       { opacity: 1;   transform: scaleY(1.15); }
+    }
+
+    /* ═══════════════════════════════════════
+       SECTION SHELL
+    ═══════════════════════════════════════ */
+    .section {
+      padding: 120px 48px;
+      position: relative;
+    }
+    .section-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--red);
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 16px;
+    }
+    .section-label::before {
+      content: ''; display: block;
+      width: 28px; height: 1px; background: var(--red);
+    }
+    .section-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(2.4rem, 5vw, 4.5rem);
+      font-weight: 900;
+      line-height: 0.92;
+      text-transform: uppercase;
+      color: var(--white);
+      letter-spacing: -0.01em;
+    }
+    .section-title .dot { color: var(--red); }
+
+    /* ═══════════════════════════════════════
+       ABOUT
+    ═══════════════════════════════════════ */
+    #about { background: var(--obsidian); }
+
+    .about-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 80px;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .about-header-intro {
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: var(--bone-dim);
+      max-width: 400px;
+      font-weight: 300;
+    }
+
+    .stages { display: flex; flex-direction: column; gap: 0; }
+
+    .stage {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 0 64px;
+      padding: 56px 0;
+      border-top: 1px solid var(--carbon-hi);
+      position: relative;
+      transition: background 0.3s;
+    }
+    .stage:last-child { border-bottom: 1px solid var(--carbon-hi); }
+    .stage::before {
+      content: '';
+      position: absolute; left: 0; top: 0; bottom: 0;
+      width: 0; background: rgba(232,0,10,0.04);
+      transition: width 0.4s ease;
+    }
+    .stage:hover::before { width: 100%; }
+
+    .stage-meta {
+      display: flex; flex-direction: column; gap: 12px;
+      padding-top: 4px;
+    }
+    .stage-number {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      color: var(--red);
+      text-transform: uppercase;
+    }
+    .stage-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.9rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--white);
+      line-height: 1;
+      letter-spacing: 0.02em;
+    }
+    .stage-year {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      color: var(--bone-dim);
+      text-transform: uppercase;
+    }
+
+    .stage-body { display: flex; flex-direction: column; gap: 20px; }
+    .stage-body p {
+      font-size: 0.97rem;
+      line-height: 1.82;
+      color: var(--bone-dim);
+      font-weight: 300;
+      max-width: 680px;
+    }
+    .stage-body p strong { color: var(--bone); font-weight: 500; }
+    .stage-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-top: 4px;
+    }
+    .stage-tag::after {
+      content: ''; display: block;
+      width: 20px; height: 1px; background: var(--red);
+    }
+
+    /* ═══════════════════════════════════════
+       BRAND STATEMENT BAR
+    ═══════════════════════════════════════ */
+    .statement-bar {
+      background: var(--red);
+      padding: 40px 48px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 24px; flex-wrap: wrap;
+      overflow: hidden; position: relative;
+    }
+    .statement-bar::before {
+      content: 'INSITE MOTORS';
+      position: absolute; right: -20px; top: 50%; transform: translateY(-50%);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 8rem; font-weight: 900;
+      color: rgba(255,255,255,0.06);
+      white-space: nowrap; pointer-events: none; letter-spacing: -0.02em;
+      text-transform: uppercase;
+    }
+    .statement-text {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.8rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--white);
+      line-height: 1.05;
+      position: relative; z-index: 1;
+    }
+    .statement-cta {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--white);
+      background: rgba(0,0,0,0.25);
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 12px 28px;
+      white-space: nowrap; position: relative; z-index: 1;
+      transition: background 0.2s;
+    }
+    .statement-cta:hover { background: rgba(0,0,0,0.45); }
+
+    /* ═══════════════════════════════════════
+       VIDEOS
+    ═══════════════════════════════════════ */
+    #videos { background: var(--carbon); }
+
+    .videos-header {
+      display: flex; justify-content: space-between;
+      align-items: flex-end; margin-bottom: 64px;
+      gap: 40px; flex-wrap: wrap;
+    }
+    .videos-sub {
+      font-size: 0.92rem;
+      line-height: 1.7;
+      color: var(--bone-dim);
+      max-width: 380px;
+      font-weight: 300;
+    }
+    .videos-link {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--red);
+      display: flex; align-items: center; gap: 8px;
+      white-space: nowrap;
+      transition: gap 0.2s;
+    }
+    .videos-link:hover { gap: 14px; }
+    .videos-cta { margin-top: 40px; }
+
+    /* ── Videos grid ── */
+    .videos-grid {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .video-card {
+      flex: 1 1 320px;
+      max-width: 440px;
+      min-width: 260px;
+    }
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      background: var(--obsidian);
+    }
+    .video-wrapper iframe {
+      position: absolute; top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: none;
+    }
+
+    /* ═══════════════════════════════════════
+       PILLARS
+    ═══════════════════════════════════════ */
+    #pillars { background: var(--obsidian); }
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-top: 64px;
+    }
+    .pillar {
+      padding: 48px 40px;
+      background: var(--carbon);
+      border-top: 2px solid transparent;
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .pillar:hover { border-color: var(--red); background: var(--carbon-mid); }
+    .pillar-icon {
+      font-size: 1.6rem; margin-bottom: 24px;
+      line-height: 1;
+    }
+    .pillar-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+    .pillar-desc {
+      font-size: 0.88rem;
+      line-height: 1.75;
+      color: var(--bone-dim);
+      font-weight: 300;
+    }
+
+    /* ═══════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════ */
+    footer {
+      background: var(--obsidian);
+      border-top: 1px solid var(--carbon-hi);
+      padding: 64px 48px 40px;
+    }
+    .footer-top {
+      display: flex; justify-content: space-between;
+      align-items: flex-start; gap: 40px; flex-wrap: wrap;
+      margin-bottom: 56px;
+    }
+    .footer-brand { display: flex; flex-direction: column; gap: 16px; }
+    .footer-logo { display: flex; align-items: center; gap: 12px; }
+    .footer-logo img { height: 40px; width: auto; }
+    .footer-wordmark {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--bone);
+    }
+    .footer-wordmark span { color: var(--red); }
+    .footer-tagline {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--bone-dim);
+    }
+    .footer-vision {
+      font-size: 0.88rem;
+      line-height: 1.7;
+      color: var(--bone-dim);
+      font-weight: 300;
+      max-width: 300px;
+    }
+    .footer-nav-col h4 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--bone-dim);
+      margin-bottom: 20px;
+    }
+    .footer-nav-col ul { display: flex; flex-direction: column; gap: 12px; }
+    .footer-nav-col a {
+      font-size: 0.88rem;
+      color: var(--bone-dim);
+      transition: color 0.2s;
+      font-weight: 300;
+    }
+    .footer-nav-col a:hover { color: var(--white); }
+
+    .footer-bottom {
+      border-top: 1px solid var(--carbon-hi);
+      padding-top: 28px;
+      display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 16px;
+    }
+    .footer-legal {
+      font-size: 0.75rem;
+      color: var(--bone-dim);
+      letter-spacing: 0.05em;
+    }
+    .footer-legal span { color: var(--red); }
+    .footer-yt {
+      display: flex; align-items: center; gap: 8px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--bone-dim);
+      transition: color 0.2s;
+    }
+    .footer-yt:hover { color: var(--red); }
+    .yt-icon {
+      width: 18px; height: 18px;
+      background: var(--red);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.55rem; color: var(--white);
+    }
+
+    /* ═══════════════════════════════════════
+       APP PROMO
+    ═══════════════════════════════════════ */
+    .app-section {
+      background: var(--carbon);
+      overflow: hidden;
+    }
+    .app-grid-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background-image:
+        linear-gradient(rgba(232,0,10,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(232,0,10,0.035) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .app-inner {
+      position: relative; z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .app-copy { display: flex; flex-direction: column; gap: 32px; }
+    .app-headline {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(2.8rem, 5vw, 5.2rem);
+      font-weight: 900;
+      line-height: 0.9;
+      text-transform: uppercase;
+      color: var(--white);
+      letter-spacing: -0.01em;
+    }
+    .app-accent { color: var(--red); }
+    .app-sub {
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--bone-dim);
+      font-weight: 300;
+      max-width: 460px;
+    }
+
+    /* Feature list */
+    .app-features {
+      display: flex; flex-direction: column; gap: 24px;
+      margin-top: 4px;
+    }
+    .app-features li {
+      display: flex; gap: 16px; align-items: flex-start;
+    }
+    .feat-icon {
+      color: var(--red);
+      font-size: 1rem;
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+    .app-features li div {
+      font-size: 0.88rem;
+      line-height: 1.7;
+      color: var(--bone-dim);
+      font-weight: 300;
+    }
+    .app-features li div strong {
+      display: block;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--bone);
+      margin-bottom: 2px;
+    }
+
+    /* Notify form */
+    .app-notify { display: flex; flex-direction: column; gap: 12px; }
+    .notify-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--bone-dim);
+    }
+    .notify-form {
+      display: flex; gap: 0;
+      max-width: 420px;
+    }
+    .notify-input {
+      flex: 1;
+      background: var(--carbon-hi);
+      border: 1px solid var(--carbon-hi);
+      border-right: none;
+      color: var(--bone);
+      font-family: 'Barlow', sans-serif;
+      font-size: 0.88rem;
+      padding: 12px 16px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .notify-input::placeholder { color: var(--bone-dim); }
+    .notify-input:focus { border-color: var(--red); }
+    .notify-btn {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--white);
+      background: var(--red);
+      border: none;
+      padding: 12px 24px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+    .notify-btn:hover { background: var(--deep-red); }
+    .notify-confirm {
+      font-size: 0.78rem;
+      color: var(--red);
+      font-family: 'Barlow Condensed', sans-serif;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      display: none;
+    }
+    .notify-confirm.show { display: block; }
+
+    /* Mock UI */
+    .app-mock { position: relative; }
+    .mock-card {
+      background: var(--obsidian);
+      border: 1px solid var(--carbon-hi);
+      border-top: 2px solid var(--red);
+      overflow: hidden;
+    }
+    .mock-header {
+      background: var(--carbon-mid);
+      padding: 12px 16px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .mock-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+    }
+    .mock-dot.red    { background: #ff5f57; }
+    .mock-dot.yellow { background: #febc2e; }
+    .mock-dot.green  { background: #28c840; }
+    .mock-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--bone-dim);
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .mock-vehicle {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 20px 20px 16px;
+      border-bottom: 1px solid var(--carbon-hi);
+    }
+    .mock-vehicle-info { display: flex; flex-direction: column; gap: 3px; }
+    .mock-vehicle-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.1rem; font-weight: 800;
+      text-transform: uppercase; color: var(--white);
+      letter-spacing: 0.04em;
+    }
+    .mock-vehicle-detail {
+      font-size: 0.75rem; color: var(--bone-dim); font-weight: 300;
+    }
+    .mock-mileage {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.9rem; font-weight: 700;
+      color: var(--red); letter-spacing: 0.05em;
+    }
+
+    .mock-services { padding: 0 20px; }
+    .mock-service-row {
+      display: grid; grid-template-columns: 1fr 1fr auto;
+      gap: 8px; align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(36,36,36,0.8);
+      font-size: 0.78rem;
+      color: var(--bone-dim);
+    }
+    .mock-service-row.header {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.62rem; font-weight: 700;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: rgba(122,116,108,0.5);
+      padding-top: 16px;
+    }
+    .status {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.65rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 3px 8px;
+      text-align: center;
+    }
+    .status.ok      { background: rgba(40,200,64,0.1);  color: #28c840; }
+    .status.warn    { background: rgba(254,188,46,0.1); color: #febc2e; }
+    .status.overdue { background: rgba(232,0,10,0.12);  color: var(--red); }
+
+    .mock-footer-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 20px;
+      background: var(--carbon-mid);
+      font-size: 0.72rem; color: var(--bone-dim);
+    }
+    .mock-add {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 0.72rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--red); cursor: default;
+    }
+
+    /* Floating badge */
+    .mock-badge {
+      position: absolute; bottom: -20px; left: -24px;
+      background: var(--red);
+      padding: 14px 20px;
+      display: flex; flex-direction: column; gap: 3px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    }
+    .badge-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.8rem; font-weight: 800;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--white);
+    }
+    .badge-sub {
+      font-size: 0.7rem; color: rgba(255,255,255,0.75);
+      font-weight: 300;
+    }
+
+    /* Garage mock card */
+    .garage-mock-card {
+      background: var(--obsidian);
+      border: 1px solid var(--carbon-hi);
+      border-top: 2px solid var(--red);
+      margin-top: 48px;
+      overflow: hidden;
+    }
+    .garage-mock-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.6rem; font-weight: 700;
+      letter-spacing: 0.28em; text-transform: uppercase;
+      color: var(--bone-dim);
+      padding: 14px 16px 10px;
+      border-bottom: 1px solid var(--carbon-hi);
+    }
+    .garage-mock-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2px;
+      background: var(--carbon-hi);
+    }
+    .garage-mock-vehicle {
+      background: var(--carbon);
+      padding: 16px;
+    }
+    .gmv-year {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.6rem; font-weight: 600;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--red); margin-bottom: 3px;
+    }
+    .gmv-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.05rem; font-weight: 900;
+      text-transform: uppercase; color: var(--white);
+      letter-spacing: 0.03em; margin-bottom: 10px;
+    }
+    .gmv-stats { display: flex; gap: 16px; }
+    .gmv-stat { display: flex; flex-direction: column; gap: 1px; }
+    .gmv-stat-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.55rem; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--bone-dim);
+    }
+    .gmv-stat-val {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.82rem; font-weight: 800;
+      color: var(--white);
+    }
+    .gmv-alert {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.6rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 2px 7px; margin-top: 8px; display: inline-block;
+    }
+    .gmv-alert.warn   { background: rgba(254,188,46,0.1); color: #febc2e; }
+    .gmv-alert.ok     { background: rgba(40,200,64,0.1);  color: #28c840; }
+    .gmv-alert.overdue { background: rgba(232,0,10,0.12); color: var(--red); }
+    .garage-mock-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 16px;
+      background: var(--carbon-mid);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .garage-mock-footer span:first-child { color: var(--bone-dim); }
+    .garage-mock-footer span:last-child  { color: var(--red); }
+
+    @media (max-width: 900px) {
+      .app-inner { grid-template-columns: 1fr; gap: 56px; }
+      .mock-badge { position: static; margin-top: 16px; }
+    }
+
+    /* ═══════════════════════════════════════
+       REVEAL ANIMATIONS
+    ═══════════════════════════════════════ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* ═══════════════════════════════════════
+       RESPONSIVE
+    ═══════════════════════════════════════ */
+    @media (max-width: 900px) {
+      nav { padding: 0 24px; }
+      .nav-links { display: none; }
+      #hero, .section { padding-left: 24px; padding-right: 24px; }
+      .section { padding-top: 80px; padding-bottom: 80px; }
+      .stage { grid-template-columns: 1fr; gap: 24px; }
+      .videos-grid { gap: 16px; }
+      .pillars-grid { grid-template-columns: 1fr; }
+      .statement-bar { padding: 32px 24px; }
+      footer { padding: 48px 24px 32px; }
+      .footer-top { flex-direction: column; }
+      .about-header { flex-direction: column; align-items: flex-start; }
+      .videos-header { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 600px) {
+      .hero-headline { font-size: clamp(3.2rem, 14vw, 5rem); }
+      .hero-actions { flex-direction: column; align-items: flex-start; }
+    }
+
+
+
+    /* ── Section dividers ── */
+    .sect-div {
+      height: 70px;
+      display: block;
+      pointer-events: none;
+    }
+    /* obsidian bg, diagonal \ (fills left triangle) */
+    .sd-obs-l { background: var(--obsidian); clip-path: polygon(0 0, 100% 0, 0 100%); }
+    /* carbon bg, diagonal / (fills right triangle) */
+    .sd-car-r { background: var(--carbon);   clip-path: polygon(0 0, 100% 0, 100% 100%); }
+
+    /* Scroll progress bar */
+    #scroll-progress {
+      position: fixed; top: 0; left: 0; z-index: 99999;
+      height: 2px; background: var(--red);
+      width: 0%; pointer-events: none;
+      box-shadow: 0 0 10px rgba(232,0,10,0.7);
+    }
+
+    /* ── HAMBURGER ── */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      padding: 4px;
+      cursor: pointer;
+      justify-self: end;
+      z-index: 200;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--bone);
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+    nav.menu-open .nav-hamburger span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    nav.menu-open .nav-hamburger span:nth-child(2) { opacity: 0; }
+    nav.menu-open .nav-hamburger span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    /* ── MOBILE MENU ── */
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: var(--obsidian);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-12px);
+      transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s;
+      pointer-events: none;
+    }
+    .mobile-menu.open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .mobile-menu a {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--bone-dim);
+      transition: color 0.2s;
+    }
+    .mobile-menu a:hover { color: var(--white); }
+    .mobile-menu-cta {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.85rem !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.15em !important;
+      color: var(--white) !important;
+      background: var(--red);
+      padding: 14px 36px;
+      margin-top: 8px;
+    }
+    .mobile-menu-cta:hover { background: var(--deep-red); color: var(--white) !important; }
+
+    @media (max-width: 900px) {
+      .nav-hamburger { display: flex; }
+      .nav-cta { display: none; }
+    }
+
+    /* ── STAGE COUNTER ── */
+    .stage-counter {
+      position: absolute;
+      top: 28px;
+      right: 48px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--bone-dim);
+    }
+    .stage-counter span { color: var(--red); }
+
+    /* ── SCROLL TO TOP ── */
+    #scroll-top {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      z-index: 200;
+      width: 40px;
+      height: 40px;
+      background: var(--carbon-hi);
+      border: 1px solid rgba(232,0,10,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s, background 0.2s, border-color 0.2s;
+    }
+    #scroll-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+    #scroll-top:hover { background: var(--red); border-color: var(--red); }
+    #scroll-top svg { width: 14px; height: 14px; stroke: var(--bone); }
+
+    /* ── TICKER ── */
+    .statement-bar--ticker { padding: 26px 0; }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: ticker 22s linear infinite;
+      position: relative;
+      z-index: 1;
+    }
+    .ticker-track:hover { animation-play-state: paused; }
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .ticker-item {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(1.2rem, 2vw, 1.8rem);
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--white);
+      padding: 0 28px;
+      white-space: nowrap;
+    }
+    .ticker-dot {
+      color: rgba(255,255,255,0.35);
+      align-self: center;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    /* ══════════════════════════════════════
+       PAST CARS COLLAGE
+    ══════════════════════════════════════ */
+
+    /* ══════════════════════════════════════
+       GAUGE CLUSTER
+    ══════════════════════════════════════ */
+    #pillars.cluster-section {
+      padding: 0;
+      height: 420vh;
+      background: #000;
+    }
+    .cluster-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #000;
+    }
+    .cluster-header {
+      position: absolute;
+      top: 96px;
+      left: 48px;
+    }
+    .cluster-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      opacity: 0;
+      transition: opacity 0.7s ease;
+    }
+    .cluster-wrap.powered { opacity: 1; }
+
+    /* ── Gauge ── */
+    .gauge-block { display: flex; flex-direction: column; align-items: center; }
+    .gauge-svg { width: 260px; height: 260px; overflow: visible; }
+    .g-track { fill: none; stroke: rgba(255,255,255,0.07); stroke-width: 6; stroke-linecap: round; }
+    .g-fill {
+      fill: none;
+      stroke: var(--red);
+      stroke-width: 6;
+      stroke-linecap: round;
+      stroke-dasharray: 471;
+      stroke-dashoffset: 471;
+      filter: drop-shadow(0 0 6px rgba(232,0,10,0.75));
+    }
+    .needle-line { stroke: rgba(255,255,255,0.88); stroke-width: 1.5; stroke-linecap: round; }
+    .needle-hub  { fill: #111; stroke: var(--red); stroke-width: 1.5; }
+    .needle-hub-inner { fill: var(--red); }
+    .gauge-val-text {
+      fill: var(--white);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 18px; font-weight: 800; letter-spacing: 0.02em;
+    }
+    .gauge-unit-text {
+      fill: rgba(255,255,255,0.28);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 8px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+    }
+
+    /* ── Small gauges (coolant + fuel) ── */
+    .gauge-svg-sm { width: 148px; height: 148px; overflow: visible; }
+    .g-track-sm { fill: none; stroke: rgba(255,255,255,0.07); stroke-width: 4; stroke-linecap: round; }
+    .g-fill-sm {
+      fill: none; stroke: var(--red); stroke-width: 4; stroke-linecap: round;
+      stroke-dasharray: 288; stroke-dashoffset: 288;
+      filter: drop-shadow(0 0 5px rgba(232,0,10,0.6));
+    }
+    .g-sm-tick { stroke: rgba(255,255,255,0.18); stroke-width: 1.2; stroke-linecap: round; }
+    .g-end-label {
+      fill: rgba(255,255,255,0.28); font-family: 'Barlow Condensed', sans-serif;
+      font-size: 9px; font-weight: 700;
+    }
+    .gauge-unit-sm {
+      fill: rgba(255,255,255,0.18); font-family: 'Barlow Condensed', sans-serif;
+      font-size: 7px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+    }
+
+    .g-redzone {
+      fill: none; stroke: rgba(232,0,10,0.65); stroke-width: 5; stroke-linecap: round;
+    }
+
+    /* ── Center Screen ── */
+    .cluster-screen {
+      width: 355px;
+      background: #050505;
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 60px rgba(0,0,0,0.95), 0 0 24px rgba(232,0,10,0.04);
+    }
+    .cs-top-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      background: rgba(255,255,255,0.02);
+    }
+    .cs-top-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.57rem; font-weight: 700; letter-spacing: 0.3em;
+      text-transform: uppercase; color: rgba(255,255,255,0.22);
+    }
+    .cs-gear {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.75rem; font-weight: 900; letter-spacing: 0.1em;
+      color: var(--red);
+      border: 1px solid rgba(232,0,10,0.4);
+      padding: 1px 8px; border-radius: 2px;
+    }
+    .cs-carousel-vp { overflow: hidden; }
+    .cs-carousel-track {
+      display: flex; flex-direction: row; width: 300%;
+      transition: transform 0.45s cubic-bezier(0.25, 0.1, 0.25, 1);
+      will-change: transform;
+    }
+    .cs-slide {
+      flex: 0 0 33.333%; min-width: 0; height: 130px;
+      display: flex; flex-direction: column;
+      justify-content: center; padding: 0 18px; gap: 5px;
+    }
+    .cs-slide-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.57rem; font-weight: 700; letter-spacing: 0.35em;
+      text-transform: uppercase; color: var(--red);
+    }
+    .cs-slide-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.35rem; font-weight: 900; letter-spacing: 0.04em;
+      text-transform: uppercase; color: var(--white); line-height: 1;
+    }
+    .cs-slide-desc {
+      font-size: 0.7rem; line-height: 1.6; font-weight: 300;
+      color: var(--bone-dim);
+    }
+    .cs-bottom-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 9px 16px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      background: rgba(255,255,255,0.02);
+    }
+    .cs-brand, .cs-odo {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.54rem; font-weight: 700; letter-spacing: 0.25em;
+      text-transform: uppercase; color: rgba(255,255,255,0.14);
+    }
+    .cs-odo { color: rgba(255,255,255,0.42); }
+
+    /* ── Dashboard warning lights ── */
+    .cluster-lights {
+      position: absolute;
+      top: calc(50% - 178px);
+      left: 50%; transform: translateX(-50%);
+      display: flex; gap: 22px; align-items: center;
+      opacity: 0; transition: opacity 0.6s ease;
+      pointer-events: none; z-index: 2;
+    }
+    .cluster-lights.powered { opacity: 1; }
+    .cl-icon {
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+    }
+    .cl-icon svg { width: 15px; height: 15px; }
+    .cl-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.37rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+    }
+    .cl-green { color: #22c55e; }
+    .cl-amber { color: #f59e0b; opacity: 0.18; }
+    .cl-blue  { color: #93c5fd; opacity: 0.75; }
+    .cl-red   { color: #f87171; opacity: 0.18; }
+    .cl-on    { opacity: 1 !important; }
+
+    @media (max-width: 900px) {
+      #pillars.cluster-section { height: auto; padding: 80px 24px; }
+      .cluster-sticky { position: static; height: auto; justify-content: flex-start; padding-top: 0; }
+      .cluster-header { position: static; margin-bottom: 40px; }
+      .cluster-lights { display: none; }
+      .cluster-wrap { flex-direction: column; opacity: 1; }
+      .gauge-block { display: none; }
+      .cluster-screen { width: 100%; max-width: 380px; }
+    }
+
+    /* ── TYPEWRITER CURSOR ── */
+    .tw-cursor {
+      display: inline-block;
+      color: var(--red);
+      animation: twBlink 0.85s step-end infinite;
+      transition: opacity 0.6s ease;
+    }
+    .tw-cursor.tw-done { opacity: 0; animation: none; }
+    @keyframes twBlink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0; }
+    }
+
+    /* ── ABOUT HORIZONTAL SCROLL ── */
+    #about.about-horiz {
+      padding: 0;
+      height: 400vh;
+    }
+    .about-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding-top: 72px;
+    }
+    .about-horiz .about-header {
+      padding: 32px 48px;
+      margin-bottom: 0;
+      flex-shrink: 0;
+      border-bottom: 1px solid var(--carbon-hi);
+    }
+    .about-horiz .stages {
+      flex-direction: row;
+      gap: 0;
+      flex: 1 0 auto;
+      width: calc(3 * 75vw);
+      will-change: transform;
+    }
+    .about-horiz .stage {
+      width: 75vw;
+      min-width: 75vw;
+      flex-shrink: 0;
+      padding: 32px 48px;
+      border-top: none;
+      border-bottom: none;
+      border-right: 1px solid var(--carbon-hi);
+      align-content: center;
+      grid-template-columns: 160px 1fr;
+    }
+    .about-horiz .stage:last-child { border-bottom: none; border-right: none; }
+    .horiz-progress {
+      position: absolute;
+      bottom: 0; left: 0;
+      height: 1px;
+      background: var(--red);
+      width: 0%;
+      box-shadow: 0 0 8px rgba(232,0,10,0.5);
+    }
+
+    /* ── MANIFESTO ── */
+    .manifesto-section {
+      background: #000;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 48px;
+      position: relative;
+    }
+    .manifesto-text {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(2.8rem, 7vw, 7.5rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      line-height: 0.95;
+      color: var(--white);
+      text-align: center;
+    }
+    .manifesto-text .red { color: var(--red); }
+
+    @media (max-width: 900px) {
+      #about.about-horiz { height: auto; padding: 80px 24px; }
+      .about-sticky { position: static; height: auto; overflow: visible; padding: 0; }
+      .about-horiz .about-header { padding: 0 0 48px; border-bottom: none; }
+      .about-horiz .stages { flex-direction: column; width: 100%; }
+      .about-horiz .stage { width: 100%; min-width: 0; padding: 56px 0; border-right: none; border-top: 1px solid var(--carbon-hi); align-content: start; grid-template-columns: 200px 1fr; }
+      .about-horiz .stage:last-child { border-bottom: 1px solid var(--carbon-hi); }
+      .horiz-progress { display: none; }
+      .manifesto-section { min-height: 50vh; padding: 60px 24px; }
+    }
+
+    /* ── PRODUCT DEMO ── */
+    .demo-wrap {
+      background: #0a0a0a;
+      border: 1px solid #1c1c1c;
+      border-top: 2px solid #e8000a;
+      overflow: hidden;
+      user-select: none;
+    }
+    .demo-tabs {
+      display: flex;
+      background: #0d0d0d;
+      border-bottom: 1px solid #1a1a1a;
+      padding: 0 16px;
+    }
+    .demo-tab {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: #7a746c;
+      padding: 11px 18px;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .demo-tab.active { color: #f0ebe2; border-bottom-color: #e8000a; }
+    .demo-tab:hover  { color: #c8c3bb; }
+    .demo-panel { display: none; }
+    .demo-panel.active { display: block; animation: demoFadeIn 0.3s ease; }
+    @keyframes demoFadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    /* Garage panel */
+    .dp-score {
+      display: flex; align-items: center; gap: 20px;
+      padding: 14px 18px;
+      border-bottom: 1px solid #1a1a1a;
+      background: #0d0d0d;
+    }
+    .dp-score-left { display: flex; flex-direction: column; gap: 2px; }
+    .dp-score-eyebrow { font-family: 'Barlow Condensed'; font-size: 0.55rem; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: #7a746c; }
+    .dp-score-num { font-family: 'Barlow Condensed'; font-size: 2.4rem; font-weight: 900; color: #fff; line-height: 1; }
+    .dp-score-num span { font-size: 1rem; font-weight: 400; color: #7a746c; }
+    .dp-score-tier { font-family: 'Barlow Condensed'; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #febc2e; margin-top: 2px; }
+    .dp-bar-wrap { flex: 1; }
+    .dp-bar-track { height: 4px; background: #1c1c1c; border-radius: 2px; overflow: hidden; margin-bottom: 10px; }
+    .dp-bar-fill { height: 100%; background: #febc2e; border-radius: 2px; width: 0%; transition: width 1.1s cubic-bezier(0.16,1,0.3,1); }
+    .dp-fleet { display: flex; gap: 16px; }
+    .dp-fleet-item { display: flex; flex-direction: column; gap: 1px; }
+    .dp-fleet-label { font-family: 'Barlow Condensed'; font-size: 0.52rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #7a746c; }
+    .dp-fleet-val { font-family: 'Barlow Condensed'; font-size: 0.9rem; font-weight: 800; color: #fff; }
+    /* Vehicle card in demo */
+    .dp-card {
+      margin: 12px;
+      background: #111;
+      border: 1px solid #1c1c1c;
+      border-top: 2px solid #e8000a;
+      overflow: hidden;
+      position: relative;
+    }
+    .dp-card-photo {
+      height: 80px;
+      background: linear-gradient(160deg, rgba(232,0,10,0.15) 0%, #111 60%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem;
+    }
+    .dp-bay { position: absolute; top: 7px; left: 9px; font-family: 'Barlow Condensed'; font-size: 0.5rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(240,235,226,0.15); }
+    .dp-card-body { padding: 10px 12px; }
+    .dp-card-year { font-family: 'Barlow Condensed'; font-size: 0.58rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #e8000a; margin-bottom: 2px; }
+    .dp-card-name { font-family: 'Barlow Condensed'; font-size: 1.1rem; font-weight: 900; text-transform: uppercase; color: #fff; letter-spacing: 0.02em; margin-bottom: 7px; }
+    .dp-card-stats { display: flex; gap: 14px; margin-bottom: 8px; }
+    .dp-stat { display: flex; flex-direction: column; gap: 1px; }
+    .dp-stat-label { font-family: 'Barlow Condensed'; font-size: 0.52rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #7a746c; }
+    .dp-stat-val { font-family: 'Barlow Condensed'; font-size: 0.82rem; font-weight: 800; color: #fff; }
+    .dp-card-badges { display: flex; gap: 6px; align-items: center; }
+    .dp-badge-overdue {
+      font-family: 'Barlow Condensed'; font-size: 0.58rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 3px 8px; background: rgba(232,0,10,0.12); color: #e8000a;
+      animation: dpPulse 2.5s ease-in-out infinite;
+    }
+    @keyframes dpPulse {
+      0%,100% { box-shadow: 0 0 0 0 rgba(232,0,10,0); background: rgba(232,0,10,0.12); }
+      50%      { box-shadow: 0 0 10px 3px rgba(232,0,10,0.35); background: rgba(232,0,10,0.24); }
+    }
+    .dp-badge-score { font-family: 'Barlow Condensed'; font-size: 0.58rem; font-weight: 700; letter-spacing: 0.06em; padding: 3px 8px; background: rgba(254,188,46,0.1); color: #febc2e; border: 1px solid rgba(254,188,46,0.25); }
+    /* Reminders panel */
+    .dp-vd-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 18px;
+      border-bottom: 1px solid #1a1a1a;
+      background: #0d0d0d;
+    }
+    .dp-vd-year { font-family: 'Barlow Condensed'; font-size: 0.58rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #e8000a; margin-bottom: 2px; }
+    .dp-vd-name { font-family: 'Barlow Condensed'; font-size: 1.2rem; font-weight: 900; text-transform: uppercase; color: #fff; }
+    .dp-vs-pill { font-family: 'Barlow Condensed'; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.08em; padding: 4px 10px; background: rgba(254,188,46,0.1); color: #febc2e; border: 1px solid rgba(254,188,46,0.25); white-space: nowrap; }
+    .dp-rem-row {
+      display: grid; grid-template-columns: 1fr 76px 62px;
+      gap: 6px; align-items: center;
+      padding: 9px 18px;
+      border-left: 3px solid transparent;
+      font-size: 0.72rem;
+    }
+    .dp-rem-row + .dp-rem-row { border-top: 1px solid rgba(26,26,26,0.8); }
+    .dp-rem-row.ok     { border-left-color: #28c840; background: linear-gradient(to right, rgba(40,200,64,0.07) 0%, transparent 50%); }
+    .dp-rem-row.warn   { border-left-color: #febc2e; background: linear-gradient(to right, rgba(254,188,46,0.07) 0%, transparent 50%); }
+    .dp-rem-row.overdue { border-left: 5px solid #e8000a; background: rgba(232,0,10,0.08); animation: dpRowBeat 1.8s ease-in-out infinite; }
+    @keyframes dpRowBeat {
+      0%,100% { box-shadow: -3px 0 0 0 rgba(232,0,10,0); }
+      35%      { box-shadow: -3px 0 12px 2px rgba(232,0,10,0.5); }
+      55%      { box-shadow: -3px 0 4px 0 rgba(232,0,10,0.2); }
+      75%      { box-shadow: -3px 0 12px 2px rgba(232,0,10,0.5); }
+    }
+    .dp-rem-name { font-family: 'Barlow Condensed'; font-weight: 800; font-size: 0.8rem; text-transform: uppercase; color: #f0ebe2; letter-spacing: 0.04em; }
+    .dp-rem-detail { font-size: 0.65rem; color: #7a746c; font-weight: 300; margin-top: 1px; }
+    .dp-rem-next { font-family: 'Barlow Condensed'; font-size: 0.75rem; font-weight: 700; color: #f0ebe2; text-align: right; }
+    .dp-rem-next small { display: block; font-size: 0.58rem; color: #7a746c; font-weight: 300; }
+    .dp-status { font-family: 'Barlow Condensed'; font-size: 0.56rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 7px; text-align: center; }
+    .dp-status.ok     { background: rgba(40,200,64,0.1); color: #28c840; }
+    .dp-status.warn   { background: rgba(254,188,46,0.1); color: #febc2e; }
+    .dp-status.overdue { background: rgba(232,0,10,0.12); color: #e8000a; animation: dpPulse 2.5s ease-in-out infinite; }
+    /* History panel */
+    .dp-cost-bar {
+      display: flex; gap: 0;
+      border-bottom: 1px solid #1a1a1a;
+      background: #0d0d0d;
+    }
+    .dp-cost-item { flex: 1; display: flex; flex-direction: column; gap: 3px; padding: 12px 18px; }
+    .dp-cost-item + .dp-cost-item { border-left: 1px solid #1a1a1a; }
+    .dp-cost-label { font-family: 'Barlow Condensed'; font-size: 0.52rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #7a746c; }
+    .dp-cost-val { font-family: 'Barlow Condensed'; font-size: 1.1rem; font-weight: 800; color: #fff; }
+    .dp-hist-table { width: 100%; border-collapse: collapse; }
+    .dp-hist-table th { font-family: 'Barlow Condensed'; font-size: 0.52rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #7a746c; text-align: left; padding: 9px 18px 6px; border-bottom: 1px solid #1a1a1a; }
+    .dp-hist-table td { font-size: 0.72rem; color: #c8c3bb; padding: 8px 18px; border-bottom: 1px solid rgba(26,26,26,0.9); vertical-align: middle; }
+    .dp-hist-table td:first-child { font-family: 'Barlow Condensed'; color: #fff; font-weight: 600; font-size: 0.78rem; }
+    .dp-hist-table tr:last-child td { border-bottom: none; }
+    .dp-diy { font-family: 'Barlow Condensed'; font-size: 0.52rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; background: #1a1a1a; color: #7a746c; padding: 2px 5px; margin-left: 4px; }
+    /* Demo cycling indicator dots */
+    .demo-progress { display: flex; gap: 6px; padding: 10px 18px; background: #0d0d0d; border-top: 1px solid #1a1a1a; }
+    .demo-prog-dot { width: 20px; height: 2px; background: #1c1c1c; border-radius: 1px; transition: background 0.3s, width 0.3s; cursor: pointer; }
+    .demo-prog-dot.active { background: #e8000a; width: 32px; }
+  </style>
+</head>
+<body>
+
+  <!-- SCROLL PROGRESS -->
+  <div id="scroll-progress"></div>
+
+  <!-- SPLASH SCREEN -->
+  <div id="splash">
+    <img src="brand_assets/logo.png" alt="Insite Motors" />
+  </div>
+  <script>
+    (function () {
+      var splash = document.getElementById('splash');
+      setTimeout(function () {
+        splash.classList.add('slide-up');
+        splash.addEventListener('transitionend', function () {
+          splash.remove();
+        }, { once: true });
+      }, 2000);
+    })();
+  </script>
+
+  <!-- ═��════════ NAV ══════════ -->
+  <nav>
+    <a href="#hero" class="nav-logo">
+      <img src="brand_assets/logo.png" alt="Insite Motors logo mark" />
+      <span class="nav-wordmark">Insite <span>Motors</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#videos">Videos</a></li>
+      <li><a href="#pillars">What We Do</a></li>
+      <li><a href="#app">Tools</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="tracker%20(1).html" class="nav-cta">Enter My Garage</a>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#about">About</a>
+    <a href="#videos">Videos</a>
+    <a href="#pillars">What We Do</a>
+    <a href="#app">Tools</a>
+    <a href="tracker%20(1).html" class="mobile-menu-cta">Enter My Garage →</a>
+  </div>
+
+  <!-- ══════════ HERO ══════════ -->
+  <section id="hero">
+    <div class="hero-bg-img">
+      <img src="IMG_3653.jpg" alt="" aria-hidden="true" />
+    </div>
+    <div class="hero-grid-bg"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow" id="hero-eyebrow" style="opacity:0;transition:opacity 0.6s ease">Est. 2016</p>
+      <h1 class="hero-headline" id="hero-headline"></h1>
+      <p class="hero-sub" id="hero-sub" style="opacity:0;transition:opacity 0.8s ease">
+        Insite Motors is an automotive brand rooted in content creation, with a long-term vision of building something much bigger. We're at the beginning of that road, and we're moving with purpose.
+      </p>
+      <div class="hero-actions" id="hero-actions" style="opacity:0;transition:opacity 0.8s ease">
+        <a href="#videos" class="btn-primary">
+          Watch Now <span class="btn-arrow">→</span>
+        </a>
+        <a href="#about" class="btn-ghost">
+          Our Story <span class="btn-arrow">↓</span>
+        </a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Discover Insite</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ══════════ ABOUT ══════════ -->
+  <section id="about" class="section about-horiz">
+    <div class="about-sticky">
+    <div class="stage-counter" id="stage-counter"><span>01</span> / 03</div>
+    <div class="about-header">
+      <div>
+        <p class="section-label">The Story</p>
+        <h2 class="section-title">Three Stages<span class="dot">.</span><br>One Mission</h2>
+      </div>
+      <p class="about-header-intro">
+        Insite Motors didn't arrive fully formed. It was built in stages. Each one a necessary step toward what this brand is becoming.
+      </p>
+    </div>
+
+    <div class="stages">
+
+      <!-- Stage 1: Origin -->
+      <div class="stage">
+        <div class="stage-meta">
+          <span class="stage-number">Stage 01</span>
+          <h3 class="stage-name">Origin</h3>
+          <span class="stage-year">2016 — The Start</span>
+        </div>
+        <div class="stage-body">
+          <p>
+            It didn't start with cars. It started with a laptop and a free, limited screen recording program.
+            Back in 2016, what would eventually become Insite Motors was born as a <strong>YouTube gaming channel</strong> posting gameplays, building an audience, and figuring out what it meant to create content.
+          </p>
+          <p>
+            The name wasn't settled yet, cycling through Insite Gaming and Insite Entertainment before landing
+            simply on Insite. It was rough around the edges, but the foundation was there.
+            Then, like most early ventures, it went quiet.
+          </p>
+
+        </div>
+      </div>
+
+      <!-- Stage 2: Evolution -->
+      <div class="stage">
+        <div class="stage-meta">
+          <span class="stage-number">Stage 02</span>
+          <h3 class="stage-name">Evolution</h3>
+          <span class="stage-year">The Pivot</span>
+        </div>
+        <div class="stage-body">
+          <p>
+            After a hiatus, the channel came back, but something had changed. The gaming content was gone.
+            In its place: <strong>cars</strong>. Youtube Shorts. Car reviews. Nothing polished, nothing produced.
+            Just genuine enthusiasm for the automotive world finding its footing on camera.
+          </p>
+          <p>
+            It wasn't much by industry standards, but it was everything in terms of direction.
+            This was the moment Insite stopped being a gaming channel and started becoming something else entirely.
+            The pivot wasn't planned, it was natural.
+          </p>
+        </div>
+      </div>
+
+      <!-- Stage 3: Present -->
+      <div class="stage">
+        <div class="stage-meta">
+          <span class="stage-number">Stage 03</span>
+          <h3 class="stage-name">Present</h3>
+          <span class="stage-year">Now</span>
+        </div>
+        <div class="stage-body">
+          <p>
+            Another pause. Another return. But this time it's different because <strong>this time there's a plan</strong> behind it.
+            More car reviews. More content. And now, a real brand built around it.
+          </p>
+          <p>
+            Insite Motors isn't just a YouTube channel anymore. It's the beginning of an automotive company.
+            The content is the foundation. And somewhere further down this road,
+            there's a  <strong>car with the Insite name on it</strong>. That's what this is all building toward.
+          </p>
+        </div>
+      </div>
+
+    </div>
+    <div class="horiz-progress"></div>
+    </div>
+  </section>
+
+  <!-- divider: obsidian → carbon -->
+  <div class="sect-div sd-obs-l"></div>
+
+  <!-- ══════════ VIDEOS ══════════ -->
+  <section id="videos" class="section">
+    <div class="videos-header">
+      <div>
+        <p class="section-label">The Channel</p>
+        <h2 class="section-title reveal">Featured<br>Content<span class="dot">.</span></h2>
+      </div>
+      <div>
+        <p class="videos-sub"></p>
+      </div>
+    </div>
+
+    <div class="videos-grid">
+      <div class="video-card reveal">
+        <div class="video-wrapper">
+          <iframe src="https://www.youtube.com/embed/1u6D2LLnAfQ" title="Insite Motors Video 1"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+      <div class="video-card reveal reveal-delay-1">
+        <div class="video-wrapper">
+          <iframe src="https://www.youtube.com/embed/zW7h9WDj7Cw" title="Insite Motors Video 2"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+      <div class="video-card reveal reveal-delay-2">
+        <div class="video-wrapper">
+          <iframe src="https://www.youtube.com/embed/4n7bkAqv-ZE" title="Insite Motors Video 3"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <div class="videos-cta reveal">
+      <a href="https://www.youtube.com/@InsiteMotors" target="_blank" rel="noopener" class="btn-primary">
+        View Full Channel →
+      </a>
+    </div>
+
+  </section>
+
+  <!-- divider: carbon → obsidian -->
+  <div class="sect-div sd-car-r"></div>
+
+  <!-- ══════════ PILLARS / CLUSTER ══════════ -->
+  <section id="pillars" class="section cluster-section">
+    <div class="cluster-sticky">
+
+      <!-- Section label -->
+      <div class="cluster-header">
+        <p class="section-label">What We Do</p>
+        <h2 class="section-title">Built Around<br>Cars<span class="dot">.</span></h2>
+      </div>
+
+      <!-- Dashboard indicator lights -->
+      <div class="cluster-lights" id="cluster-lights">
+        <!-- High beam -->
+        <div class="cl-icon cl-blue">
+          <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+            <circle cx="4" cy="7" r="2.2"/>
+            <line x1="7.5" y1="4" x2="13" y2="4"/>
+            <line x1="7.5" y1="7" x2="13" y2="7"/>
+            <line x1="7.5" y1="10" x2="13" y2="10"/>
+          </svg>
+          <span class="cl-label">HI</span>
+        </div>
+        <!-- Left turn -->
+        <div class="cl-icon cl-green">
+          <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="8,3 3,7 8,11"/>
+            <line x1="3" y1="7" x2="12" y2="7"/>
+          </svg>
+          <span class="cl-label">L</span>
+        </div>
+        <!-- ECON -->
+        <div class="cl-icon cl-green">
+          <svg viewBox="0 0 24 14" fill="currentColor" stroke="none">
+            <text x="12" y="11" text-anchor="middle" font-size="9" font-weight="900" font-family="Barlow Condensed,sans-serif" letter-spacing="0.05em">ECON</text>
+          </svg>
+          <span class="cl-label">MODE</span>
+        </div>
+        <!-- Right turn -->
+        <div class="cl-icon cl-green">
+          <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6,3 11,7 6,11"/>
+            <line x1="11" y1="7" x2="2" y2="7"/>
+          </svg>
+          <span class="cl-label">R</span>
+        </div>
+        <!-- Check engine (amber, dim until triggered) -->
+        <div class="cl-icon cl-amber" id="cl-eng">
+          <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="1.5" y="4.5" width="8" height="5" rx="0.8"/>
+            <path d="M5.5 4.5V3H8V4.5"/>
+            <line x1="0.5" y1="7" x2="1.5" y2="7"/>
+            <line x1="9.5" y1="6" x2="13" y2="6"/>
+            <line x1="9.5" y1="8" x2="13" y2="8"/>
+          </svg>
+          <span class="cl-label">ENG</span>
+        </div>
+        <!-- Low fuel (dim) -->
+        <div class="cl-icon cl-amber" id="cl-fuel-warn">
+          <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="7" height="9" rx="1"/>
+            <line x1="4.5" y1="7" x2="6.5" y2="7"/>
+            <path d="M9 5.5L12 3.5V11"/>
+            <line x1="10.5" y1="11" x2="12.5" y2="11"/>
+          </svg>
+          <span class="cl-label">FUEL</span>
+        </div>
+        <!-- Oil pressure (dim) -->
+        <div class="cl-icon cl-red" id="cl-oil">
+          <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 2Q11 6.5 11 9A4 4 0 0 1 3 9Q3 6.5 7 2Z"/>
+          </svg>
+          <span class="cl-label">OIL</span>
+        </div>
+      </div>
+
+      <!-- Gauge cluster -->
+      <div class="cluster-wrap" id="cluster-wrap">
+
+        <!-- Coolant temp gauge (small) -->
+        <div class="gauge-block">
+          <svg class="gauge-svg-sm" viewBox="0 0 140 140">
+            <path class="g-track-sm" d="M 42.5 117.6 A 55 55 0 1 1 97.5 117.6"/>
+            <path class="g-fill-sm" id="temp-gauge-fill" d="M 42.5 117.6 A 55 55 0 1 1 97.5 117.6"/>
+            <line class="g-sm-tick" x1="42.5" y1="117.6" x2="46" y2="111.6"/>
+            <line class="g-sm-tick" x1="16.9" y1="55.8" x2="23.7" y2="57.6"/>
+            <line class="g-sm-tick" x1="70" y1="15" x2="70" y2="22"/>
+            <line class="g-sm-tick" x1="123.1" y1="55.8" x2="116.3" y2="57.6"/>
+            <line class="g-sm-tick" x1="97.5" y1="117.6" x2="94" y2="111.6"/>
+            <g id="temp-needle-group">
+              <line class="needle-line" x1="70" y1="70" x2="70" y2="22" stroke-width="1.2"/>
+            </g>
+            <circle cx="70" cy="70" r="5" class="needle-hub" stroke-width="1.2"/>
+            <circle cx="70" cy="70" r="2" class="needle-hub-inner"/>
+            <text class="g-end-label" x="37" y="130" text-anchor="middle">C</text>
+            <text class="g-end-label" x="103" y="130" text-anchor="middle">H</text>
+            <text class="gauge-unit-sm" x="70" y="93" text-anchor="middle">COOLANT</text>
+          </svg>
+        </div>
+
+        <!-- Tachometer -->
+        <div class="gauge-block">
+          <svg class="gauge-svg" viewBox="0 0 220 220">
+            <path class="g-track" d="M 65 188 A 90 90 0 1 1 155 188"/>
+            <path class="g-fill" id="tacho-fill" d="M 65 188 A 90 90 0 1 1 155 188"/>
+            <path class="g-redzone" d="M 196.9 86.7 A 90 90 0 0 1 155 188"/>
+            <g id="tacho-ticks"></g>
+            <g id="tacho-needle-group">
+              <line class="needle-line" x1="110" y1="110" x2="110" y2="26"/>
+            </g>
+            <circle cx="110" cy="110" r="7" class="needle-hub"/>
+            <circle cx="110" cy="110" r="3" class="needle-hub-inner"/>
+            <text id="tacho-val" x="110" y="164" class="gauge-val-text" text-anchor="middle">0.0</text>
+            <text x="110" y="177" class="gauge-unit-text" text-anchor="middle">RPM ×1000</text>
+          </svg>
+        </div>
+
+        <!-- Center screen -->
+        <div class="cluster-screen">
+          <div class="cs-top-bar">
+            <span class="cs-top-label">— What We Do —</span>
+            <span class="cs-gear">D</span>
+          </div>
+          <div class="cs-carousel-vp" id="cs-carousel-vp">
+            <div class="cs-carousel-track" id="cs-carousel-track">
+              <div class="cs-slide">
+                <div class="cs-slide-num">01 / 03</div>
+                <div class="cs-slide-title">Project Builds</div>
+                <div class="cs-slide-desc">Documentation of builds from ideas to reality. Every mod, every mistake, captured on camera.</div>
+              </div>
+              <div class="cs-slide">
+                <div class="cs-slide-num">02 / 03</div>
+                <div class="cs-slide-title">Car Reviews</div>
+                <div class="cs-slide-desc">In-depth reviews. Real assessments you can walk away with.</div>
+              </div>
+              <div class="cs-slide">
+                <div class="cs-slide-num">03 / 03</div>
+                <div class="cs-slide-title">Automotive Insight</div>
+                <div class="cs-slide-desc">Simplifying the complexity of the automotive world.</div>
+              </div>
+            </div>
+          </div>
+          <div class="cs-bottom-bar">
+            <span class="cs-brand">Insite Motors</span>
+            <span class="cs-odo" id="cs-counter">1 / 3</span>
+          </div>
+        </div>
+
+        <!-- Speedometer -->
+        <div class="gauge-block">
+          <svg class="gauge-svg" viewBox="0 0 220 220">
+            <path class="g-track" d="M 65 188 A 90 90 0 1 1 155 188"/>
+            <path class="g-fill" id="speedo-fill" d="M 65 188 A 90 90 0 1 1 155 188"/>
+            <g id="speedo-ticks"></g>
+            <g id="speedo-needle-group">
+              <line class="needle-line" x1="110" y1="110" x2="110" y2="26"/>
+            </g>
+            <circle cx="110" cy="110" r="7" class="needle-hub"/>
+            <circle cx="110" cy="110" r="3" class="needle-hub-inner"/>
+            <text id="speedo-val" x="110" y="164" class="gauge-val-text" text-anchor="middle">0</text>
+            <text x="110" y="177" class="gauge-unit-text" text-anchor="middle">MPH</text>
+          </svg>
+        </div>
+
+        <!-- Fuel gauge (small) -->
+        <div class="gauge-block">
+          <svg class="gauge-svg-sm" viewBox="0 0 140 140">
+            <path class="g-track-sm" d="M 42.5 117.6 A 55 55 0 1 1 97.5 117.6"/>
+            <path class="g-fill-sm" id="fuel-gauge-fill" d="M 42.5 117.6 A 55 55 0 1 1 97.5 117.6"/>
+            <line class="g-sm-tick" x1="42.5" y1="117.6" x2="46" y2="111.6"/>
+            <line class="g-sm-tick" x1="16.9" y1="55.8" x2="23.7" y2="57.6"/>
+            <line class="g-sm-tick" x1="70" y1="15" x2="70" y2="22"/>
+            <line class="g-sm-tick" x1="123.1" y1="55.8" x2="116.3" y2="57.6"/>
+            <line class="g-sm-tick" x1="97.5" y1="117.6" x2="94" y2="111.6"/>
+            <g id="fuel-needle-group">
+              <line class="needle-line" x1="70" y1="70" x2="70" y2="22" stroke-width="1.2"/>
+            </g>
+            <circle cx="70" cy="70" r="5" class="needle-hub" stroke-width="1.2"/>
+            <circle cx="70" cy="70" r="2" class="needle-hub-inner"/>
+            <text class="g-end-label" x="37" y="130" text-anchor="middle">E</text>
+            <text class="g-end-label" x="103" y="130" text-anchor="middle">F</text>
+            <text class="gauge-unit-sm" x="70" y="93" text-anchor="middle">FUEL</text>
+          </svg>
+        </div>
+
+      </div><!-- /cluster-wrap -->
+    </div><!-- /cluster-sticky -->
+  </section>
+
+  <!-- divider: obsidian → carbon -->
+  <div class="sect-div sd-obs-l"></div>
+
+  <!-- ══════════ APP PROMO ══════════ -->
+  <section id="app" class="section app-section">
+
+    <!-- Background grid -->
+    <div class="app-grid-bg"></div>
+
+    <div class="app-inner">
+
+      <!-- Left: copy -->
+      <div class="app-copy">
+        <p class="section-label reveal">Tools</p>
+        <h2 class="app-headline reveal reveal-delay-1">
+          Insite<br>
+          <span class="app-accent">Garage<span class="dot">.</span></span>
+        </h2>
+        <p class="app-sub reveal reveal-delay-2">
+          Built for automotive enthusiasts. Intuitive for everyone.
+        </p>
+
+        <!-- Feature list -->
+        <ul class="app-features reveal reveal-delay-2">
+          <li>
+            <span class="feat-icon">◈</span>
+            <div>
+              <strong>Live NHTSA Recall Alerts</strong>
+              Every vehicle is automatically cross-referenced against the federal recall database. Open recalls surface instantly with the affected component, risk level, and remedy steps.
+            </div>
+          </li>
+          <li>
+            <span class="feat-icon">◈</span>
+            <div>
+              <strong>Mileage & Time-Based Reminders</strong>
+              OEM service intervals load automatically when you add a vehicle. Track by miles, months, or both simultaneously. Overdue services pulse red so nothing gets missed.
+            </div>
+          </li>
+          <li>
+            <span class="feat-icon">◈</span>
+            <div>
+              <strong>Cost Analytics & Spend Breakdown</strong>
+              Every service logged builds a spend history. See total cost per vehicle, yearly breakdowns, and cost by category. Oil, brakes, tires, and more, All charted automatically.
+            </div>
+          </li>
+          <li>
+            <span class="feat-icon">◈</span>
+            <div>
+              <strong>Insite Report</strong>
+              Generate a full vehicle report on demand. Service history, odometer integrity check, cost summary, accident history, recalls, and NHTSA safety ratings in one exportable document.
+            </div>
+          </li>
+        </ul>
+
+        <a href="tracker%20(1).html" class="btn-primary reveal reveal-delay-3" style="margin-top:8px;align-self:flex-start">
+          Enter My Garage →
+        </a>
+      </div><!-- /app-copy -->
+
+      <!-- Right: animated product demo -->
+      <div class="app-mock reveal reveal-delay-2">
+        <div class="demo-wrap">
+
+          <!-- Tab bar -->
+          <div class="demo-tabs" id="demo-tabs">
+            <div class="demo-tab active" data-tab="0">Garage</div>
+            <div class="demo-tab" data-tab="1">Reminders</div>
+            <div class="demo-tab" data-tab="2">Recall Alerts</div>
+          </div>
+
+          <!-- Panel 0: Garage view -->
+          <div class="demo-panel active" id="dp-0">
+            <div class="dp-score">
+              <div class="dp-score-left">
+                <div class="dp-score-eyebrow">Garage Score</div>
+                <div class="dp-score-num">42<span>/100</span></div>
+                <div class="dp-score-tier">Fair</div>
+              </div>
+              <div class="dp-bar-wrap">
+                <div class="dp-bar-track">
+                  <div class="dp-bar-fill" id="dp-score-bar"></div>
+                </div>
+                <div class="dp-fleet">
+                  <div class="dp-fleet-item">
+                    <span class="dp-fleet-label">Vehicles</span>
+                    <span class="dp-fleet-val">1</span>
+                  </div>
+                  <div class="dp-fleet-item">
+                    <span class="dp-fleet-label">Logged</span>
+                    <span class="dp-fleet-val">5</span>
+                  </div>
+                  <div class="dp-fleet-item">
+                    <span class="dp-fleet-label" style="color:#e8000a">Overdue</span>
+                    <span class="dp-fleet-val" style="color:#e8000a">1</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="dp-card">
+              <div class="dp-bay">BAY 01</div>
+              <div class="dp-card-photo">🚗</div>
+              <div class="dp-card-body">
+                <div class="dp-card-year">2022</div>
+                <div class="dp-card-name">Maverick</div>
+                <div class="dp-card-stats">
+                  <div class="dp-stat"><span class="dp-stat-label">Mileage</span><span class="dp-stat-val">33,938</span></div>
+                  <div class="dp-stat"><span class="dp-stat-label">Make</span><span class="dp-stat-val">Honda</span></div>
+                  <div class="dp-stat"><span class="dp-stat-label">Model</span><span class="dp-stat-val">Passport</span></div>
+                </div>
+                <div class="dp-card-badges">
+                  <span class="dp-badge-overdue">Overdue</span>
+                  <span class="dp-badge-score">42/100</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 1: Reminders -->
+          <div class="demo-panel" id="dp-1">
+            <div class="dp-vd-header">
+              <div>
+                <div class="dp-vd-year">2022 · Honda</div>
+                <div class="dp-vd-name">Maverick</div>
+              </div>
+              <span class="dp-vs-pill">42/100 · Fair</span>
+            </div>
+            <div class="dp-rem-row ok">
+              <div>
+                <div class="dp-rem-name">Oil Change</div>
+                <div class="dp-rem-detail">Last: 28,500 mi · Mar 2024</div>
+              </div>
+              <div class="dp-rem-next">33,500 mi<small>+500 mi remaining</small></div>
+              <span class="dp-status ok">OK</span>
+            </div>
+            <div class="dp-rem-row warn">
+              <div>
+                <div class="dp-rem-name">Tire Rotation</div>
+                <div class="dp-rem-detail">Last: 32,054 mi · Dec 2023</div>
+              </div>
+              <div class="dp-rem-next">34,554 mi<small>+616 mi remaining</small></div>
+              <span class="dp-status warn">Due Soon</span>
+            </div>
+            <div class="dp-rem-row overdue">
+              <div>
+                <div class="dp-rem-name">Brake Fluid</div>
+                <div class="dp-rem-detail">Last: 18,000 mi · Jan 2023</div>
+              </div>
+              <div class="dp-rem-next" style="color:#e8000a">38,000 mi<small style="color:#7a746c">1,884 mi overdue</small></div>
+              <span class="dp-status overdue">Overdue</span>
+            </div>
+            <div class="dp-rem-row ok">
+              <div>
+                <div class="dp-rem-name">Air Filter</div>
+                <div class="dp-rem-detail">Last: 22,100 mi · Jun 2023</div>
+              </div>
+              <div class="dp-rem-next">37,100 mi<small>+3,162 mi remaining</small></div>
+              <span class="dp-status ok">OK</span>
+            </div>
+          </div>
+
+          <!-- Panel 2: Live NHTSA Recall Alerts -->
+          <div class="demo-panel" id="dp-2">
+            <div class="dp-vd-header">
+              <div>
+                <div class="dp-vd-year">2022 · Honda — Live from NHTSA</div>
+                <div class="dp-vd-name">Recall Alerts</div>
+              </div>
+              <span class="dp-vs-pill" style="background:rgba(232,0,10,0.1);color:#e8000a;border-color:rgba(232,0,10,0.25)">1 Open</span>
+            </div>
+            <div style="padding:12px 18px;border-bottom:1px solid rgba(232,0,10,0.15)">
+              <div style="font-family:'Barlow Condensed',sans-serif;font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#e8000a;margin-bottom:6px">Fuel System · Jan 15, 2024</div>
+              <div style="font-size:0.6rem;color:#7a746c;font-family:'Barlow Condensed',sans-serif;letter-spacing:0.06em;margin-bottom:8px">NHTSA #24V012000</div>
+              <div style="font-family:'Barlow Condensed',sans-serif;font-size:0.58rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#7a746c;margin-bottom:3px">Risk</div>
+              <div style="font-size:0.72rem;color:#c8c3bb;line-height:1.5;margin-bottom:8px">Fuel pump impeller may crack, causing the engine to stall or fail to start — increasing the risk of a crash.</div>
+              <div style="font-family:'Barlow Condensed',sans-serif;font-size:0.58rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#7a746c;margin-bottom:3px">Remedy</div>
+              <div style="font-size:0.72rem;color:#c8c3bb;line-height:1.5;margin-bottom:10px">Dealers will replace the fuel pump free of charge. Parts expected Q2 2024.</div>
+              <div style="display:flex;gap:8px;align-items:center">
+                <span style="display:inline-block;font-family:'Barlow Condensed',sans-serif;font-size:0.58rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:3px 9px;background:rgba(232,0,10,0.12);color:#e8000a;border:1px solid rgba(232,0,10,0.22)">Open — Remedy Available</span>
+              </div>
+            </div>
+            <div style="padding:12px 18px;opacity:0.5">
+              <div style="font-family:'Barlow Condensed',sans-serif;font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#28c840;margin-bottom:4px">Seat Belts · Mar 2022</div>
+              <div style="font-size:0.72rem;color:#7a746c;line-height:1.4">Seat belt pretensioner may not function correctly in a crash.</div>
+              <div style="margin-top:7px;display:flex;align-items:center;gap:6px">
+                <span style="font-family:'Barlow Condensed',sans-serif;font-size:0.6rem;font-weight:700;letter-spacing:0.06em;padding:2px 8px;background:rgba(40,200,64,0.1);color:#28c840;border:1px solid rgba(40,200,64,0.22)">✓ Resolved</span>
+                <span style="font-size:0.62rem;color:#7a746c">Apr 4, 2022 · Honda Dealership</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Progress dots -->
+          <div class="demo-progress" id="demo-progress">
+            <div class="demo-prog-dot active" data-tab="0"></div>
+            <div class="demo-prog-dot" data-tab="1"></div>
+            <div class="demo-prog-dot" data-tab="2"></div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+
+  </section>
+
+  <!-- divider: carbon → obsidian -->
+  <div class="sect-div sd-car-r"></div>
+
+  <!-- ══════════ FOOTER ══════════ -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <img src="brand_assets/logo.png" alt="Insite Motors" />
+          <span class="footer-wordmark">Insite <span>Motors</span></span>
+        </div>
+        <p class="footer-tagline">It started with a dream.</p>
+        <p class="footer-vision">
+          The beginning of a developing automotive company.
+        </p>
+      </div>
+      <div class="footer-nav-col">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#videos">Videos</a></li>
+          <li><a href="#pillars">What We Do</a></li>
+          <li><a href="#app">Tools</a></li>
+        </ul>
+      </div>
+      <div class="footer-nav-col">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://www.youtube.com/@InsiteMotors" target="_blank" rel="noopener">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-legal">© 2026 Insite Motors. Built on <span>ambition</span>.</p>
+      <a href="https://www.youtube.com/@InsiteMotors" target="_blank" rel="noopener" class="footer-yt">
+        <span class="yt-icon">▶</span>
+        Watch on YouTube
+      </a>
+    </div>
+  </footer>
+
+  <!-- SCROLL TO TOP -->
+  <button id="scroll-top" aria-label="Back to top">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="3,10 8,5 13,10"/>
+    </svg>
+  </button>
+
+  <!-- ══════════ REVEAL SCRIPT ══════════ -->
+  <script>
+    // Scroll progress bar
+    const progressBar = document.getElementById('scroll-progress');
+    window.addEventListener('scroll', () => {
+      const pct = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight) * 100;
+      progressBar.style.width = pct + '%';
+    }, { passive: true });
+
+    // Nav shrink on scroll
+    const navEl = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      navEl.classList.toggle('scrolled', window.scrollY > 80);
+    }, { passive: true });
+
+    // Scroll to top
+    const scrollTopBtn = document.getElementById('scroll-top');
+    window.addEventListener('scroll', () => {
+      scrollTopBtn.classList.toggle('visible', window.scrollY > window.innerHeight);
+    }, { passive: true });
+    scrollTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Mobile hamburger menu
+    const hamburger = document.getElementById('nav-hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (hamburger && mobileMenu) {
+      hamburger.addEventListener('click', () => {
+        const isOpen = mobileMenu.classList.toggle('open');
+        navEl.classList.toggle('menu-open', isOpen);
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+      });
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.remove('open');
+          navEl.classList.remove('menu-open');
+          document.body.style.overflow = '';
+        });
+      });
+    }
+
+    // Hero parallax
+    const heroBgImg = document.querySelector('.hero-bg-img img');
+    window.addEventListener('scroll', () => {
+      if (heroBgImg && window.scrollY < window.innerHeight) {
+        heroBgImg.style.transform = `translateY(${window.scrollY * 0.3}px)`;
+      }
+    }, { passive: true });
+
+    // Nav active section indicator
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const sectionObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(l => l.classList.remove('active'));
+          const match = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
+          if (match) match.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-40% 0px -40% 0px' });
+    document.querySelectorAll('section[id]').forEach(s => sectionObs.observe(s));
+
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => observer.observe(el));
+
+    // Notify form
+    function handleNotify(e) {
+      e.preventDefault();
+      document.getElementById('notifyConfirm').classList.add('show');
+      e.target.reset();
+    }
+
+    // Trigger hero reveals immediately (non-typewriter elements)
+    document.querySelectorAll('#hero .reveal').forEach(el => {
+      setTimeout(() => el.classList.add('visible'), 100);
+    });
+
+    // Hero content drift — floats up and fades as user scrolls
+    (function () {
+      var heroContent = document.querySelector('.hero-content');
+      if (!heroContent) return;
+      window.addEventListener('scroll', function () {
+        var y = window.scrollY;
+        if (y < window.innerHeight) {
+          var progress = y / window.innerHeight;
+          heroContent.style.transform = 'translateY(-' + (y * 0.18) + 'px)';
+          heroContent.style.opacity = Math.max(0, 1 - progress * 1.5);
+        }
+      }, { passive: true });
+    })();
+
+    // About horizontal scroll
+    (function () {
+      var about   = document.getElementById('about');
+      if (!about || !about.classList.contains('about-horiz')) return;
+      var track   = about.querySelector('.stages');
+      var bar     = about.querySelector('.horiz-progress');
+      var counter = document.getElementById('stage-counter');
+      if (!track) return;
+      function updateHoriz() {
+        var rect       = about.getBoundingClientRect();
+        var scrolledIn = -rect.top;
+        var totalScroll = about.offsetHeight - window.innerHeight;
+        var pct = Math.max(0, Math.min(1, scrolledIn / totalScroll));
+        var maxX = track.offsetWidth - window.innerWidth;
+        if (maxX > 0) track.style.transform = 'translateX(' + (-pct * maxX) + 'px)';
+        if (bar) bar.style.width = (pct * 100) + '%';
+        if (counter) {
+          var stage = pct < 0.34 ? '01' : pct < 0.67 ? '02' : '03';
+          counter.innerHTML = '<span>' + stage + '</span> / 03';
+        }
+      }
+      window.addEventListener('scroll', updateHoriz, { passive: true });
+    })();
+
+    // Gauge cluster
+    (function () {
+      var section = document.getElementById('pillars');
+      if (!section || !section.classList.contains('cluster-section')) return;
+
+      var wrap       = document.getElementById('cluster-wrap');
+      var tFill      = document.getElementById('tacho-fill');
+      var sFill      = document.getElementById('speedo-fill');
+      var tNeedle    = document.getElementById('tacho-needle-group');
+      var sNeedle    = document.getElementById('speedo-needle-group');
+      var tVal       = document.getElementById('tacho-val');
+      var sVal       = document.getElementById('speedo-val');
+      var track      = document.getElementById('cs-carousel-track');
+      var counter    = document.getElementById('cs-counter');
+      var lights     = document.getElementById('cluster-lights');
+      var tempFill   = document.getElementById('temp-gauge-fill');
+      var tempNeedle = document.getElementById('temp-needle-group');
+      var fuelFillG  = document.getElementById('fuel-gauge-fill');
+      var fuelNeedleG= document.getElementById('fuel-needle-group');
+
+      var ARC_LEN  = 471;
+      var ROT_ZERO = -150;
+      var ROT_MAX  = 150;
+      var NS = 'http://www.w3.org/2000/svg';
+      var startupDone = false, startupStarted = false;
+
+      var SM_ARC_LEN = 288;
+      function setNeedle(g, rot)   { g.setAttribute('transform', 'rotate(' + rot.toFixed(1) + ',110,110)'); }
+      function setFill(f, fp)      { f.style.strokeDashoffset = ARC_LEN    * (1 - Math.max(0, Math.min(1, fp))); }
+      function setSmNeedle(g, rot) { g.setAttribute('transform', 'rotate(' + rot.toFixed(1) + ',70,70)'); }
+      function setSmFill(f, fp)    { f.style.strokeDashoffset = SM_ARC_LEN * (1 - Math.max(0, Math.min(1, fp))); }
+
+      // Build tick marks
+      function makeTicks(groupId, labels) {
+        var g = document.getElementById(groupId);
+        var n = labels.length;
+        var minorTotal = (n - 1) * 5;
+        for (var m = 1; m < minorTotal; m++) {
+          if (m % 5 === 0) continue;
+          var ma = (120 + (m / minorTotal) * 300) * Math.PI / 180;
+          var ml = document.createElementNS(NS, 'line');
+          ml.setAttribute('x1', (110 + 97 * Math.cos(ma)).toFixed(1));
+          ml.setAttribute('y1', (110 + 97 * Math.sin(ma)).toFixed(1));
+          ml.setAttribute('x2', (110 + 91 * Math.cos(ma)).toFixed(1));
+          ml.setAttribute('y2', (110 + 91 * Math.sin(ma)).toFixed(1));
+          ml.setAttribute('stroke', 'rgba(255,255,255,0.1)');
+          ml.setAttribute('stroke-width', '1');
+          ml.setAttribute('stroke-linecap', 'round');
+          g.appendChild(ml);
+        }
+        for (var i = 0; i < n; i++) {
+          var a = (120 + (i / (n - 1)) * 300) * Math.PI / 180;
+          var cos = Math.cos(a), sin = Math.sin(a);
+          var tick = document.createElementNS(NS, 'line');
+          tick.setAttribute('x1', (110 + 97 * cos).toFixed(1));
+          tick.setAttribute('y1', (110 + 97 * sin).toFixed(1));
+          tick.setAttribute('x2', (110 + 82 * cos).toFixed(1));
+          tick.setAttribute('y2', (110 + 82 * sin).toFixed(1));
+          tick.setAttribute('stroke', 'rgba(255,255,255,0.28)');
+          tick.setAttribute('stroke-width', '1.5');
+          tick.setAttribute('stroke-linecap', 'round');
+          g.appendChild(tick);
+          var lbl = document.createElementNS(NS, 'text');
+          lbl.setAttribute('x', (110 + 69 * cos).toFixed(1));
+          lbl.setAttribute('y', (110 + 69 * sin).toFixed(1));
+          lbl.setAttribute('text-anchor', 'middle');
+          lbl.setAttribute('dominant-baseline', 'middle');
+          lbl.setAttribute('font-family', 'Barlow Condensed, sans-serif');
+          lbl.setAttribute('font-size', '10');
+          lbl.setAttribute('font-weight', '700');
+          lbl.setAttribute('fill', 'rgba(255,255,255,0.36)');
+          lbl.textContent = labels[i];
+          g.appendChild(lbl);
+        }
+      }
+
+      makeTicks('tacho-ticks',  [0, 1, 2, 3, 4, 5, 6, 7, 8]);
+      makeTicks('speedo-ticks', [0, 20, 40, 60, 80, 100, 120, 140, 160]);
+
+      setNeedle(tNeedle, ROT_ZERO);
+      setNeedle(sNeedle, ROT_ZERO);
+      if (tempNeedle)  setSmNeedle(tempNeedle,  ROT_ZERO);
+      if (fuelNeedleG) setSmNeedle(fuelNeedleG, ROT_ZERO);
+
+      function ease(t) { return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t; }
+
+      // Startup sweep: both needles → max → back to zero → tach settles at 2k RPM
+      function runStartup() {
+        if (startupStarted) return;
+        startupStarted = true;
+        wrap.classList.add('powered');
+        if (lights) lights.classList.add('powered');
+        var P1 = 380, P2 = 650, P3 = 1100; // phase end times in ms
+        var IDLE_FP = 0.25; // 2k / 8k = 25% of gauge range
+        var startTs = null;
+        function frame(ts) {
+          if (!startTs) startTs = ts;
+          var e = ts - startTs;
+          var tFp, sFp, tRot, sRot, smTFp, smFFp;
+          if (e < P1) {
+            var p = ease(e / P1);
+            tFp = sFp = smFFp = p;
+            smTFp = 0; // coolant stays cold — doesn't sweep
+            tRot = sRot = ROT_ZERO + p * (ROT_MAX - ROT_ZERO);
+          } else if (e < P2) {
+            var p = ease((e - P1) / (P2 - P1));
+            tFp = sFp = smFFp = 1 - p;
+            smTFp = 0; // stays cold through sweep-back too
+            tRot = sRot = ROT_MAX + p * (ROT_ZERO - ROT_MAX);
+          } else if (e < P3) {
+            var p = ease((e - P2) / (P3 - P2));
+            tFp = p * IDLE_FP; sFp = 0;
+            smTFp = p * 0.15; smFFp = p * 0.76; // coolant settles at cold start
+            tRot = ROT_ZERO + tFp * (ROT_MAX - ROT_ZERO);
+            sRot = ROT_ZERO;
+          } else {
+            tFp = IDLE_FP; sFp = 0;
+            smTFp = 0.15; smFFp = 0.76; // coolant at cold, fuel at 3/4
+            tRot = ROT_ZERO + IDLE_FP * (ROT_MAX - ROT_ZERO);
+            sRot = ROT_ZERO;
+            startupDone = true;
+          }
+          setNeedle(tNeedle, tRot);
+          setNeedle(sNeedle, sRot);
+          setFill(tFill, tFp);
+          setFill(sFill, sFp);
+          tVal.textContent = (tFp * 8).toFixed(1);
+          sVal.textContent = Math.round(sFp * 160);
+          if (tempNeedle)  { setSmNeedle(tempNeedle,  ROT_ZERO + smTFp * (ROT_MAX - ROT_ZERO)); setSmFill(tempFill,  smTFp); }
+          if (fuelNeedleG) { setSmNeedle(fuelNeedleG, ROT_ZERO + smFFp * (ROT_MAX - ROT_ZERO)); setSmFill(fuelFillG, smFFp); }
+          if (!startupDone) requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      }
+
+      new IntersectionObserver(function (entries, obs) {
+        if (entries[0].isIntersecting) { runStartup(); obs.disconnect(); }
+      }, { threshold: 0 }).observe(section);
+
+      function updateFromScroll() {
+        if (!startupDone) return;
+        if (window.innerWidth < 900) return; // no scroll-drive on mobile — section isn't pinned
+        var rect = section.getBoundingClientRect();
+        var pct  = Math.max(0, Math.min(1, -rect.top / (section.offsetHeight - window.innerHeight)));
+        var active = pct < 0.38 ? 0 : pct < 0.68 ? 1 : 2;
+        if (track)   track.style.transform = 'translateX(-' + (active * 33.3333) + '%)';
+        if (counter) counter.textContent   = (active + 1) + ' / 3';
+        // Small gauges: coolant warms slightly, fuel drains as you scroll
+        var tempFp = 0.15 + pct * 0.45; // warms from cold start to normal operating (~60%)
+        var fuelFp = 0.76 - pct * 0.35;
+        if (tempNeedle)  { setSmNeedle(tempNeedle,  ROT_ZERO + tempFp * (ROT_MAX - ROT_ZERO)); setSmFill(tempFill,  tempFp); }
+        if (fuelNeedleG) { setSmNeedle(fuelNeedleG, ROT_ZERO + fuelFp * (ROT_MAX - ROT_ZERO)); setSmFill(fuelFillG, fuelFp); }
+        // Tach: idles at 2k (fp=0.25), climbs to 6k (fp=0.75) as scroll advances
+        var tachoFp  = 0.25 + pct * 0.5;
+        // Speedo: 0 MPH at start, climbs to ~96 MPH by end
+        var speedoFp = pct * 0.6;
+        setNeedle(tNeedle, ROT_ZERO + tachoFp  * (ROT_MAX - ROT_ZERO));
+        setNeedle(sNeedle, ROT_ZERO + speedoFp * (ROT_MAX - ROT_ZERO));
+        setFill(tFill, tachoFp);
+        setFill(sFill, speedoFp);
+        tVal.textContent = (tachoFp  * 8).toFixed(1);
+        sVal.textContent = Math.round(speedoFp * 160);
+      }
+
+      window.addEventListener('scroll', updateFromScroll, { passive: true });
+
+      // Mobile: no scroll-pinning, so auto-advance the carousel instead
+      if (window.innerWidth < 900) {
+        var mbSlide = 0;
+        setInterval(function () {
+          mbSlide = (mbSlide + 1) % 3;
+          if (track)   track.style.transform = 'translateX(-' + (mbSlide * 33.3333) + '%)';
+          if (counter) counter.textContent   = (mbSlide + 1) + ' / 3';
+        }, 3000);
+      }
+    })();
+
+    // Typewriter hero headline
+    (function () {
+      var el      = document.getElementById('hero-headline');
+      var sub     = document.getElementById('hero-sub');
+      var actions = document.getElementById('hero-actions');
+      var eyebrow = document.getElementById('hero-eyebrow');
+      if (!el) return;
+      if (eyebrow) setTimeout(function () { eyebrow.style.opacity = '1'; }, 1500);
+      var text = 'It Started with a dream.';
+      var i = 0;
+      var cursor = document.createElement('span');
+      cursor.className = 'tw-cursor';
+      cursor.textContent = '|';
+      el.appendChild(cursor);
+      function type() {
+        if (i < text.length) {
+          cursor.insertAdjacentText('beforebegin', text[i++]);
+          setTimeout(type, 55);
+        } else {
+          setTimeout(function () { cursor.classList.add('tw-done'); }, 800);
+        }
+      }
+      setTimeout(type, 2100);
+      if (sub)     setTimeout(function () { sub.style.opacity     = '1'; }, 2700);
+      if (actions) setTimeout(function () { actions.style.opacity = '1'; }, 3100);
+    })();
+
+    // ── Product Demo Auto-Cycle ──
+    (function () {
+      var tabs    = document.querySelectorAll('#demo-tabs .demo-tab');
+      var panels  = document.querySelectorAll('.demo-panel');
+      var dots    = document.querySelectorAll('#demo-progress .demo-prog-dot');
+      var current = 0;
+      var paused  = false;
+      var timer;
+
+      function switchTo(idx) {
+        tabs.forEach(function (t) { t.classList.remove('active'); });
+        panels.forEach(function (p) { p.classList.remove('active'); });
+        dots.forEach(function (d) { d.classList.remove('active'); });
+        tabs[idx].classList.add('active');
+        panels[idx].classList.add('active');
+        dots[idx].classList.add('active');
+        current = idx;
+        if (idx === 0) {
+          var bar = document.getElementById('dp-score-bar');
+          if (bar) {
+            bar.style.width = '0%';
+            requestAnimationFrame(function () {
+              requestAnimationFrame(function () { bar.style.width = '42%'; });
+            });
+          }
+        }
+      }
+
+      function startCycle() {
+        clearInterval(timer);
+        timer = setInterval(function () {
+          if (!paused) switchTo((current + 1) % tabs.length);
+        }, 3800);
+      }
+
+      tabs.forEach(function (tab, i) {
+        tab.addEventListener('click', function () {
+          paused = true; switchTo(i);
+          clearTimeout(tab._resume);
+          tab._resume = setTimeout(function () { paused = false; }, 8000);
+        });
+      });
+      dots.forEach(function (dot, i) {
+        dot.addEventListener('click', function () {
+          paused = true; switchTo(i);
+          clearTimeout(dot._resume);
+          dot._resume = setTimeout(function () { paused = false; }, 8000);
+        });
+      });
+
+      // Only start when demo is visible
+      var demoEl = document.querySelector('.demo-wrap');
+      if (demoEl) {
+        new IntersectionObserver(function (entries, obs) {
+          if (entries[0].isIntersecting) {
+            setTimeout(function () {
+              var bar = document.getElementById('dp-score-bar');
+              if (bar) bar.style.width = '42%';
+            }, 400);
+            startCycle();
+            obs.disconnect();
+          }
+        }, { threshold: 0.3 }).observe(demoEl);
+      }
+    })();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "name": "Insite Garage",
+  "short_name": "Insite Garage",
+  "description": "Track your vehicles, service history, and maintenance reminders.",
+  "start_url": "/garage.html",
+  "display": "standalone",
+  "background_color": "#040404",
+  "theme_color": "#040404",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "brand_assets/logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "brand_assets/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["automotive", "utilities", "productivity"],
+  "lang": "en-US"
+}
